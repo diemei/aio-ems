@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  aio-ems:
+    image: ludeeus/container:integration-debian
+    container_name: aio-ems
+    network_mode: host
+    ports:
+      - "8124:8123"
+    volumes:
+      - ../:/workspaces/aio-ems:cached
+      - /Users/dietmar/Documents/Code/homeassistant:/config:cached
+      - /var/run/docker.sock:/var/run/docker.sock:bind
+    labels:
+      - devcontainer.local_folder=${PWD}
+      - devcontainer.config_file=${PWD}/.devcontainer/devcontainer.json
+    environment:
+      - PYTHONPATH=/workspaces/aio-ems
+    working_dir: /workspaces/aio-ems
+    command: sleep infinity 

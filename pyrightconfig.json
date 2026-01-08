@@ -1,0 +1,17 @@
+{
+    // Relax type checking to avoid noise from dynamic Home-Assistant objects
+    "typeCheckingMode": "basic",
+    // Suppress specific reports that produce many false positives in this project
+    "reportInvalidTypeForm": "none",
+    "reportUndefinedVariable": "none",
+    "reportMissingTypeStubs": "none",
+    "reportArgumentType": "none",
+    "reportAttributeAccessIssue": "none",
+    "reportOptionalOperand": "none",
+    // Exclude tests and cache folders from analysis
+    "exclude": [
+        "tests",
+        "**/__pycache__",
+        ".pytest_cache"
+    ]
+}

@@ -1,0 +1,111 @@
+state_class: total
+7f54_207e_c146_67c0: 71.4142
+estimate_7f54_207e_c146_67c0: 71.4142
+estimate10_7f54_207e_c146_67c0: 58.8925
+estimate90_7f54_207e_c146_67c0: 73.8456
+estimate: 71.4142
+estimate10: 58.8925
+estimate90: 73.8456
+dayname: Friday
+dataCorrect: true
+detailedHourly:
+  - period_start: "2025-05-09T00:00:00+02:00"
+    pv_estimate: 0
+    pv_estimate10: 0
+    pv_estimate90: 0
+  - period_start: "2025-05-09T01:00:00+02:00"
+    pv_estimate: 0
+    pv_estimate10: 0
+    pv_estimate90: 0
+  - period_start: "2025-05-09T02:00:00+02:00"
+    pv_estimate: 0
+    pv_estimate10: 0
+    pv_estimate90: 0
+  - period_start: "2025-05-09T03:00:00+02:00"
+    pv_estimate: 0
+    pv_estimate10: 0
+    pv_estimate90: 0
+  - period_start: "2025-05-09T04:00:00+02:00"
+    pv_estimate: 0
+    pv_estimate10: 0
+    pv_estimate90: 0
+  - period_start: "2025-05-09T05:00:00+02:00"
+    pv_estimate: 0.0118
+    pv_estimate10: 0.0089
+    pv_estimate90: 0.0124
+  - period_start: "2025-05-09T06:00:00+02:00"
+    pv_estimate: 0.5559
+    pv_estimate10: 0.4682
+    pv_estimate90: 0.6137
+  - period_start: "2025-05-09T07:00:00+02:00"
+    pv_estimate: 2.7741
+    pv_estimate10: 2.7741
+    pv_estimate90: 2.7741
+  - period_start: "2025-05-09T08:00:00+02:00"
+    pv_estimate: 5.1086
+    pv_estimate10: 4.9492
+    pv_estimate90: 5.1086
+  - period_start: "2025-05-09T09:00:00+02:00"
+    pv_estimate: 6.9809
+    pv_estimate10: 6.0634
+    pv_estimate90: 6.9809
+  - period_start: "2025-05-09T10:00:00+02:00"
+    pv_estimate: 8.3328
+    pv_estimate10: 6.8811
+    pv_estimate90: 8.345
+  - period_start: "2025-05-09T11:00:00+02:00"
+    pv_estimate: 8.9674
+    pv_estimate10: 7.0972
+    pv_estimate90: 9.1614
+  - period_start: "2025-05-09T12:00:00+02:00"
+    pv_estimate: 8.8358
+    pv_estimate10: 6.8011
+    pv_estimate90: 9.2847
+  - period_start: "2025-05-09T13:00:00+02:00"
+    pv_estimate: 8.5565
+    pv_estimate10: 6.5697
+    pv_estimate90: 8.9095
+  - period_start: "2025-05-09T14:00:00+02:00"
+    pv_estimate: 7.6387
+    pv_estimate10: 5.8666
+    pv_estimate90: 7.9424
+  - period_start: "2025-05-09T15:00:00+02:00"
+    pv_estimate: 5.9406
+    pv_estimate10: 4.6942
+    pv_estimate90: 6.4932
+  - period_start: "2025-05-09T16:00:00+02:00"
+    pv_estimate: 4.2548
+    pv_estimate10: 3.5104
+    pv_estimate90: 4.6182
+  - period_start: "2025-05-09T17:00:00+02:00"
+    pv_estimate: 2.3874
+    pv_estimate10: 2.1953
+    pv_estimate90: 2.4798
+  - period_start: "2025-05-09T18:00:00+02:00"
+    pv_estimate: 0.6784
+    pv_estimate10: 0.6444
+    pv_estimate90: 0.7123
+  - period_start: "2025-05-09T19:00:00+02:00"
+    pv_estimate: 0.2987
+    pv_estimate10: 0.2838
+    pv_estimate90: 0.3137
+  - period_start: "2025-05-09T20:00:00+02:00"
+    pv_estimate: 0.0916
+    pv_estimate10: 0.0851
+    pv_estimate90: 0.0956
+  - period_start: "2025-05-09T21:00:00+02:00"
+    pv_estimate: 0
+    pv_estimate10: 0
+    pv_estimate90: 0
+  - period_start: "2025-05-09T22:00:00+02:00"
+    pv_estimate: 0
+    pv_estimate10: 0
+    pv_estimate90: 0
+  - period_start: "2025-05-09T23:00:00+02:00"
+    pv_estimate: 0
+    pv_estimate10: 0
+    pv_estimate90: 0
+unit_of_measurement: kWh
+attribution: Data retrieved from Solcast
+device_class: energy
+friendly_name: Solcast PV Forecast Forecast Today

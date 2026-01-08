@@ -1,0 +1,250 @@
+title: EMS
+mode: storage
+views:
+  - title: EMS Dashboard
+    path: aio-ems
+    cards:
+      - type: "custom:power-flow-card-plus"
+        title: Power Flow
+        entities:
+          battery:
+            entity: sensor.battery_power
+            state_of_charge: sensor.battery_state_of_charge
+            name: Batterie
+          grid:
+            entity: sensor.active_power
+            display_state: two_way
+            invert_state: true
+            name: Netz
+          solar:
+            entity: sensor.pv_power
+            display_zero_state: true
+          home:
+            entity: sensor.house_consumption
+            name: Haus
+          individual:
+            - entity: sensor.myenergi_zappi_20244923_power_ct_internal_load
+              secondary_info:
+                entity: sensor.tesla_model_y_battery
+                unit_of_measurement: "%"
+                display_zero: true
+              name: Tesla
+              icon: "mdi:car"
+              display_zero: true
+            - entity: sensor.waermepumpe_total_active_power
+              name: Wärmepumpe
+              icon: "mdi:heat-pump"
+              display_zero: true
+        clickable_entities: true
+        display_zero_lines:
+          mode: show
+          transparency: 50
+          grey_color:
+            - 189
+            - 189
+            - 189
+        use_new_flow_rate_model: true
+        w_decimals: 0
+        kw_decimals: 1
+        min_flow_rate: 0.75
+        max_flow_rate: 11
+        max_expected_power: 10
+        min_expected_power: 0.01
+        watt_threshold: 1000
+        transparency_zero_lines: 0
+
+      - type: entities
+        title: Control Parameters
+        entities:
+          - entity: select.aio_ems_ev_charge_mode
+            name: EV Charge Mode
+
+          # Show target SOC when mode is fast
+          - type: conditional
+            conditions:
+              - entity: select.aio_ems_ev_charge_mode
+                state: fast
+            row:
+              entity: number.aio_ems_ev_target_soc
+              name: Max SOC
+
+          # Show target SOC when mode is eco
+          - type: conditional
+            conditions:
+              - entity: select.aio_ems_ev_charge_mode
+                state: eco
+            row:
+              entity: number.aio_ems_ev_target_soc
+              name: Max SOC
+
+          # Show target SOC when mode is pv_only
+          - type: conditional
+            conditions:
+              - entity: select.aio_ems_ev_charge_mode
+                state: pv_only
+            row:
+              entity: number.aio_ems_ev_target_soc
+              name: Max SOC
+
+          # Show ECO-mode extra controls only when mode is "eco"
+          - type: conditional
+            conditions:
+              - entity: select.aio_ems_ev_charge_mode
+                state: eco
+            row:
+              entity: number.aio_ems_ev_target_next_morning_soc
+              name: Min SOC (Tomorrow)
+
+          - type: conditional
+            conditions:
+              - entity: select.aio_ems_ev_charge_mode
+                state: "eco"
+            row:
+              entity: time.aio_ems_ev_target_next_morning_tod
+              name: Min Time
+
+          - entity: select.aio_ems_battery_mode
+            name: Battery Mode
+
+      - type: custom:apexcharts-card
+        graph_span: 32h
+        header:
+          show: true
+          title: Strompreisvorhersage ct/kWh
+          show_states: false
+        span:
+          start: hour
+        apex_config:
+          chart:
+            type: bar
+          plotOptions:
+            bar:
+              columnWidth: "100%"
+          xaxis:
+            type: datetime
+            min: "{{ now().replace(minute=0, second=0, microsecond=0).timestamp() * 1000 }}"
+            max: "{{ (now() + timedelta(hours=32)).replace(minute=0, second=0, microsecond=0).timestamp() * 1000 }}"
+            labels:
+              datetimeFormatter:
+                hour: HH
+                day: HH
+                month: ""
+                year: ""
+          tooltip:
+            x:
+              format: HH:mm
+        series:
+          - entity: sensor.epex_spot_data_total_price
+            name: Vorhersage
+            type: column
+            unit: ct/kWh
+            data_generator: |
+              try {
+                const data = entity.attributes.data || [];
+                if (!Array.isArray(data)) {
+                  return [];
+                }
+                const now = new Date().setMinutes(0,0,0); // Rundet auf volle Stunde
+                const futureLimit = now + 32 * 60 * 60 * 1000;
+                return data.map(item => {
+                  const startTime = new Date(item.start_time).getTime();
+                  if (startTime >= now && startTime <= futureLimit) {
+                    return [startTime, item.price_per_kwh * 100];
+                  }
+                  return null;
+                }).filter(Boolean);
+              } catch (err) {
+                console.error("EPEX Spot: Error in data_generator (Vorhersage)", err);
+                return [];
+              }
+            color: "#44739e"
+
+      - type: custom:apexcharts-card
+        graph_span: 32h
+        header:
+          show: true
+          title: PV Leistungsvorhersage kW
+          show_states: false
+        span:
+          start: hour
+        apex_config:
+          chart:
+            type: bar
+          plotOptions:
+            bar:
+              columnWidth: "100%"
+          xaxis:
+            type: datetime
+            min: "{{ now().replace(minute=0, second=0, microsecond=0).timestamp() * 1000 }}"
+            max: "{{ (now() + timedelta(hours=32)).replace(minute=0, second=0, microsecond=0).timestamp() * 1000 }}"
+            labels:
+              datetimeFormatter:
+                hour: HH
+                day: HH
+                month: ""
+                year: ""
+          tooltip:
+            x:
+              format: HH:mm
+        series:
+          - entity: sensor.solcast_pv_forecast_forecast_today
+            name: Vorhersage
+            type: column
+            color: orange
+            data_generator: |
+              try {
+                if (!entity.attributes || !entity.attributes.detailedHourly) {
+                  console.error("Solcast: No detailedHourly data for today.");
+                  return [];
+                }
+
+                const todayData = entity.attributes.detailedHourly.map(e => {
+                  const time = new Date(e.period_start).getTime();
+                  return [time, e.pv_estimate || 0];
+                });
+
+                const tomorrowEntity = hass.states['sensor.solcast_pv_forecast_forecast_tomorrow'];
+                if (!tomorrowEntity || !tomorrowEntity.attributes || !tomorrowEntity.attributes.detailedHourly) {
+                  console.warn("Solcast: No detailedHourly data for tomorrow.");
+                  return todayData;
+                }
+
+                const tomorrowData = tomorrowEntity.attributes.detailedHourly.map(e => {
+                  const time = new Date(e.period_start).getTime();
+                  return [time, e.pv_estimate || 0];
+                });
+
+                console.log("Solcast: Generated Data", [...todayData, ...tomorrowData]);
+                return [...todayData, ...tomorrowData];
+              } catch (err) {
+                console.error("Solcast: Error in data_generator", err);
+                return [];
+              }
+
+      - type: entities
+        title: Debug
+        entities:
+          - entity: sensor.pv_power
+            name: Solar Power
+          - entity: sensor.battery_power
+            name: Battery Power
+          - entity: sensor.battery_state_of_charge
+            name: Battery State of Charge
+          - entity: sensor.house_consumption
+            name: House Power Consumption
+          - entity: sensor.active_power
+            name: Grid Power
+          - entity: sensor.myenergi_zappi_20244923_plug_status
+            name: Wallbox Status
+          - entity: sensor.myenergi_zappi_20244923_power_ct_internal_load
+            name: Wallbox Power
+          - entity: sensor.tesla_model_y_battery
+            name: EV State of Charge
+          - entity: number.tesla_ble_5b2f6c_charging_amps
+            name: EV Charging Current
+          - entity: switch.tesla_ble_5b2f6c_charger_switch
+            name: Charger Switch
+          - entity: binary_sensor.tesla_model_y_asleep
+            name: Asleep
+          - entity: button.tesla_model_y_wake_up
+            name: Wake-Up Button

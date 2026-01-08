@@ -1,0 +1,23 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+pythonenv*
+.python-version
+.coverage
+.venv
+venv
+.env
+.pytest_cache/
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Personal/development files
+dev_info.md
+custom_components/aio_ems/scripts/deploy.sh
+custom_components/aio_ems/scripts/reload_integration.py
+.cookiecutter.json
+sitecustomize.py

@@ -1,0 +1,64 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "AIO‑EMS",
+                "description": "Wenn Sie Hilfe bei der Konfiguration benötigen, schauen Sie hier: https://github.com/diemei/aio-ems",
+                "data": {
+                    "username": "Benutzername",
+                    "password": "Passwort"
+                }
+            }
+        },
+        "error": {
+            "auth": "Benutzername/Passwort ist falsch."
+        },
+        "abort": {
+            "single_instance_allowed": "Nur eine einzelne Instanz ist erlaubt."
+        }
+    },
+    "options": {
+        "step": {
+            "user": {
+                "data": {
+                    "select": "Auswahl aktiviert",
+                    "number": "Zahl aktiviert"
+                }
+            }
+        }
+    },
+    "entity": {
+        "select": {
+            "ev_charge_mode": {
+                "name": "Lademodus EV",
+                "options": {
+                    "manual": "Manuell",
+                    "fast": "Jetzt, volle Leistung",
+                    "pv_only": "Nur PV",
+                    "eco": "Morgen früh"
+                }
+            },
+            "battery_mode": {
+                "name": "Batteriemodus",
+                "options": {
+                    "standard": "Standard",
+                    "economic": "Wirtschaftlich",
+                    "grid_support": "Netzunterstützung"
+                }
+            }
+        },
+        "number": {
+            "ev_target_soc": {
+                "name": "Ziel-Ladezustand"
+            },
+            "ev_target_next_morning_soc": {
+                "name": "Ziel-Ladezustand (Morgen)"
+            }
+        },
+        "time": {
+            "ev_target_next_morning_tod": {
+                "name": "Zielzeit (Morgen)"
+            }
+        }
+    }
+}
